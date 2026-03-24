@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GBMVPXP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+    body {
+      background:#0f172a;
+      color:#fff;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    canvas { position:fixed; top:0; left:0; z-index:-1; }
+
+    header {
+      text-align:center;
+      padding:20px;
+      font-size:28px;
+      font-weight:600;
+    }
+
+    .container {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .avatar {
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      object-fit:cover;
+      margin-bottom:15px;
+      border:3px solid #ff0050;
+      box-shadow:0 0 20px rgba(255,0,80,0.5);
+    }
+
+    h1 { font-size:36px; margin-bottom:10px; text-shadow:0 0 10px #ff0050, 0 0 20px #ff0050; animation: glow 2s infinite alternate; }
+
+@keyframes glow {
+  from { text-shadow:0 0 10px #ff0050; }
+  to { text-shadow:0 0 25px #ff0050, 0 0 40px #ff0050; }
+}
+    p { opacity:0.8; margin-bottom:20px; }
+
+    .btn {
+      background:#ff0050;
+      padding:15px 30px;
+      border-radius:30px;
+      text-decoration:none;
+      color:#fff;
+      font-size:18px;
+      margin:8px;
+      display:inline-block;
+      transition:0.3s;
+    }
+
+    .btn:hover {
+      transform:scale(1.05);
+      box-shadow:0 10px 25px rgba(255,0,80,0.4);
+    }
+
+    .counter {
+      margin-top:20px;
+      font-size:14px;
+      opacity:0.7;
+    }
+
+    footer {
+      text-align:center;
+      padding:15px;
+      font-size:14px;
+      opacity:0.6;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>GBMVPXP 🚀</header>
+
+<div class="container">
+
+  <img class="avatar" src="https://media.discordapp.net/attachments/1479597599081103493/1486133821194637332/image.png?ex=69c4657a&is=69c313fa&hm=9ba7b3e4423eb4efa3e417988a22e9973381f8818c56bbbb0a38fc3b63a7022b&=&format=webp&quality=lossless&width=914&height=914" alt="avatar">
+
+  <h1>GBMVPXP</h1>
+  <p>Segue meus links 👇</p>
+
+  <a class="btn" href="https://www.tiktok.com/@gbmvpxp" target="_blank">TikTok 🎵</a>
+  <a class="btn" href="#">Instagram 📸</a>
+  <a class="btn" href="#">YouTube ▶️</a>
+
+  <div class="counter" id="counter">Visitas: 0</div>
+
+</div>
+
+<footer>© 2026 - GBMVPXP</footer>
+
+<script>
+let count = localStorage.getItem('visits') || 0;
+count++;
+localStorage.setItem('visits', count);
+document.getElementById('counter').innerText = 'Visitas: ' + count;
+
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for (let i = 0; i < 60; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2,
+    dx: (Math.random() - 0.5),
+    dy: (Math.random() - 0.5)
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = 'white';
+
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    p.x += p.dx;
+    p.y += p.dy;
+
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
